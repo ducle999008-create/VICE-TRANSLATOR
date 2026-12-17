@@ -1,0 +1,2 @@
+# VICE-TRANSLATOR
+VICE TRANSLATOR - Discord Translation App
