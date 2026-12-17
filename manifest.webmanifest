@@ -1,0 +1,9 @@
+{
+  "name": "VICE TRANSLATOR",
+  "short_name": "VICE Translate",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071321",
+  "theme_color": "#071321",
+  "icons": []
+}

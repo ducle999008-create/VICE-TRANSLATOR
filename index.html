@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VICE Translator">
+<link rel="manifest" href="manifest.webmanifest">
+<title>VICE TRANSLATOR</title>
+<style>
+:root{color-scheme:dark;--bg:#071321;--panel:#0d2033;--panel2:#112b43;--line:#1e4564;--blue:#1599ee;--cyan:#65c7ff;--muted:#91a9bc;--white:#f2f8fc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#102d48 0,#071321 52%);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:680px;margin:auto;padding:22px 16px 40px}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 22px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#20aaff,#07508c);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 25px #0088dd44}
+h1{font-size:19px;letter-spacing:1.5px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}
+.pill{margin-left:auto;border:1px solid #1e754f;color:#7cf0b3;padding:6px 9px;border-radius:99px;font-size:11px}
+.card{background:linear-gradient(180deg,#10263a,#0b1b2c);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 12px 30px #0003}
+.label{display:block;color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:1.2px;margin-bottom:9px}
+textarea{width:100%;min-height:125px;resize:vertical;background:#071725;border:1px solid #244965;border-radius:12px;color:var(--white);padding:13px;font:16px/1.5 inherit;outline:none}
+textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1599ee22}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+select{width:100%;background:#071725;color:var(--white);border:1px solid #244965;border-radius:11px;padding:12px;font-size:14px}
+button{border:0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{width:100%;margin-top:13px;background:linear-gradient(90deg,#087ac6,#16a9f4);color:white;box-shadow:0 8px 20px #008fe044}
+.secondary{background:#17344d;color:#cdeaff;border:1px solid #285477}
+button:disabled{opacity:.55;cursor:wait}
+.result{white-space:pre-wrap;line-height:1.55;font-size:16px;min-height:54px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:12px;margin-top:10px}
+.actions{display:flex;gap:9px;margin-top:12px}.actions button{flex:1}
+.notice{font-size:12px;line-height:1.5;color:#9db4c6}
+footer{text-align:center;color:#66839a;font-size:11px;margin:22px 0}
+@media(max-width:380px){.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="logo">文</div>
+ <div><h1>VICE TRANSLATOR</h1><p>IPHONE • DISCORD COMPANION</p></div>
+ <span class="pill">AUTO DETECT</span>
+</header>
+
+<section class="card">
+ <label class="label" for="source">TIN NHẮN GỐC</label>
+ <textarea id="source" placeholder="Dán tin nhắn Discord vào đây..."></textarea>
+ <div class="controls">
+  <div><label class="label" for="target">DỊCH SANG</label>
+   <select id="target">
+    <option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh-CN">中文（简体）</option>
+    <option value="ja">日本語</option><option value="ko">한국어</option><option value="fr">Français</option>
+    <option value="es">Español</option><option value="de">Deutsch</option><option value="th">ไทย</option>
+    <option value="id">Bahasa Indonesia</option><option value="pt">Português</option><option value="ru">Русский</option>
+   </select>
+  </div>
+  <div><label class="label">NGÔN NGỮ NGUỒN</label><div style="padding:12px;border:1px solid #244965;border-radius:11px;background:#071725;color:#8bd2ff">Tự nhận diện*</div></div>
+ </div>
+ <button class="primary" id="translate">✦ DỊCH TIN NHẮN</button>
+ <div class="meta" id="status">Sẵn sàng dịch. Dán nội dung đã sao chép từ Discord.</div>
+</section>
+
+<section class="card">
+ <label class="label">BẢN DỊCH</label>
+ <div class="result" id="output">Bản dịch sẽ xuất hiện tại đây, bên dưới nội dung gốc.</div>
+ <div class="actions">
+  <button class="secondary" id="copy">Sao chép bản dịch</button>
+  <button class="secondary" id="swap">Đổi chiều dịch</button>
+ </div>
+</section>
+
+<section class="card">
+ <label class="label">CÁCH DÙNG VỚI DISCORD TRÊN IPHONE</label>
+ <p class="notice">1. Trong Discord, nhấn giữ tin nhắn và chọn Sao chép.<br>2. Mở VICE TRANSLATOR, dán tin nhắn rồi nhấn Dịch.<br>3. Sao chép bản dịch để gửi trả lời trong Discord.</p>
+ <p class="notice">*Ứng dụng tự nhận diện ngôn ngữ bằng dịch vụ dịch bên ngoài. Chất lượng và ngôn ngữ hỗ trợ tùy dịch vụ.</p>
+</section>
+<footer>VICE EMPIRE • VICE TRANSLATOR</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const langNames={vi:"Tiếng Việt",en:"English","zh-CN":"中文",ja:"日本語",ko:"한국어",fr:"Français",es:"Español",de:"Deutsch",th:"ไทย",id:"Bahasa Indonesia",pt:"Português",ru:"Русский"};
+$("translate").addEventListener("click",async()=>{
+ const q=$("source").value.trim(), target=$("target").value;
+ if(!q){$("status").textContent="Bạn hãy dán tin nhắn cần dịch trước.";return}
+ if(q.length>4500){$("status").textContent="Tin nhắn quá dài. Hãy chia thành đoạn ngắn hơn.";return}
+ $("translate").disabled=true;$("status").textContent="Đang dịch…";$("output").textContent="";
+ try{
+  // MyMemory's public translation endpoint; source language autodetection is requested.
+  const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(q)+"&langpair="+encodeURIComponent("autodetect|"+target);
+  const res=await fetch(url); if(!res.ok) throw new Error("Dịch vụ đang bận ("+res.status+").");
+  const data=await res.json();
+  if(data.responseStatus!==200) throw new Error(data.responseDetails||"Không thể dịch nội dung này.");
+  $("output").textContent=data.responseData?.translatedText||"Không có kết quả dịch.";
+  const detected=data.responseData?.match>0.99?"":"";
+  $("status").textContent="Hoàn tất • Đích: "+(langNames[target]||target)+" • Kiểm tra lại bản dịch nếu nội dung quan trọng.";
+ }catch(e){$("status").textContent="Lỗi dịch: "+e.message+" Hãy thử lại hoặc rút ngắn nội dung."}
+ finally{$("translate").disabled=false}
+});
+$("copy").addEventListener("click",async()=>{
+ const t=$("output").textContent;
+ if(!t||t.startsWith("Bản dịch sẽ"))return;
+ try{await navigator.clipboard.writeText(t);$("status").textContent="Đã sao chép bản dịch."}
+ catch{$("output").focus?.();$("status").textContent="Không thể tự sao chép; hãy nhấn giữ phần bản dịch để sao chép."}
+});
+$("swap").addEventListener("click",()=>{
+ const target=$("target"); target.value=target.value==="vi"?"en":"vi";
+ $("status").textContent="Đã đổi ngôn ngữ đích sang "+langNames[target.value]+".";
+});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
